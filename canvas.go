@@ -620,7 +620,7 @@ func (t *Text) Draw(c *Canvas) {
 // 'fixed size' Bitmap-Schriften, die ohne Rastern und Rendern sehr schnell
 // dargestellt werden koennen.
 var (
-	defFixedFontFace = Fixed5x7
+	defFixedFontFace = Pico3x5
 )
 
 type FixedText struct {

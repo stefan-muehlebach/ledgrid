@@ -142,12 +142,17 @@ func ShowInfoText(ctx context.Context, c *ledgrid.Canvas) {
 func GlowingCountdown(ctx context.Context, c *ledgrid.Canvas) {
 	aGrpLedColor := ledgrid.NewGroup()
 	fadeOutPixels := ledgrid.NewGroup()
-	pulseDur := 2 * time.Second
+	pulseDur := 4 * time.Second
 	fadeOutDur := 4 * time.Second
 	textPos := p2p(3.0, float64(height)/2.0+2.0)
 	clockText := ledgrid.NewFixedText(textPos, "0", colors.Red)
 
-	backPal := ledgrid.PaletteMap["YellowBlueBack"]
+	//backPal := ledgrid.PaletteMap["YellowBlueBack"]
+	backPal := colors.NewLinearPalette("CountdownPalette")
+	for range 10 {
+		col := colors.RandColorByGroup(colors.Greens).Dark(0.5)
+		backPal.AddColor(col)
+	}
 	palFader := ledgrid.NewPaletteFader(backPal)
 	aPalFade := ledgrid.NewPaletteFadeAnim(palFader,
 		ledgrid.PaletteMap["PinkBlueBack"], 5*time.Second)
@@ -155,22 +160,28 @@ func GlowingCountdown(ctx context.Context, c *ledgrid.Canvas) {
 	fadeOutText := ledgrid.NewFadeAnim(clockText, ledgrid.FadeOut,
 		5*time.Second)
 
-	pit := time.Now().Add(countdown)
-	//pit, _ := time.Parse("02.01.2006 15:04:05", "01.09.2026 00:00:00")
+	//pit := time.Now().Add(countdown)
+	pit, _ := time.Parse("02.01.2006 15:04:05", "04.12.2026 22:00:00")
 	finalDurA := 6 * time.Second
 	finalDurB := 6 * time.Second
 	finalDur := finalDurA + finalDurB
 
+    mp := c.Rect.Min.Add(c.Rect.Max).Div(2)
 	for y := range c.Rect.Dy() {
 		for x := range c.Rect.Dx() {
 			pt := image.Point{x, y}
+			v := pt.Sub(mp)
+			dist := math.Hypot(float64(v.X), float64(v.Y))
+
 			pix := ledgrid.NewPixel(pt, colorList[0][0])
 
 			c.Add(pix)
 
 			aPal := ledgrid.NewPaletteAnim(pix, palFader, pulseDur)
-			aPal.Pos = rand.Float64()
+			aPal.AutoReverse = true
 			aPal.RepeatCount = ledgrid.AnimationRepeatForever
+			aPal.Curve = ledgrid.AnimationLinear
+			aPal.Pos = ((25.0-dist)/25.0 + rand.Float64())/4.0
 			aGrpLedColor.Add(aPal)
 
 			aFade := ledgrid.NewFadeAnim(pix, ledgrid.FadeOut, fadeOutDur)

@@ -300,7 +300,4 @@ func main() {
         maxi := watch.Max(0)
         log.Printf("- %-10s: %v  (%v .. %v)", name, aver, mini, maxi)
     }
-	// fmt.Printf("  animation: %v\n", ledgrid.AnimCtrl.Stopwatch())
-	// fmt.Printf("  painting : %v\n", canvas.Stopwatch())
-	// fmt.Printf("  sending  : %v\n", ledGrid.Client.Stopwatch())
 }

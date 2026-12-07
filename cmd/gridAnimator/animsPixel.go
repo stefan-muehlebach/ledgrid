@@ -302,9 +302,9 @@ func ColorWaves(ctx context.Context, c *ledgrid.Canvas) {
     pal := colors.NewLinearPalette(randPalName)
     var col, oldCol colors.RGBA
     for i:=0; i<randPalSize; i++ {
-        col = colors.RandColor()
-        for i > 0 && col.Dist(oldCol) < 128 {
-           col = colors.RandColor()
+        col = colors.RandColor().Dark(0.5)
+        for i > 0 && col.Dist(oldCol) < 128/2 {
+           col = colors.RandColor().Dark(0.5)
         }
         pal.AddColor(col)
         oldCol = col
