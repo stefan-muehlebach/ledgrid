@@ -372,9 +372,9 @@ type Job interface {
 }
 
 // Animationen schliesslich sind Jobs, koennen also gestoppt und gestartet
-// werden, haben jedoch zusaetzlich klare Laufzeiten und werden periodisch
-// durch den AnimationController aufgerufen, damit sie ihren Animations-Kram
-// erledigen koennen. Man kann sie ausserdem Suspendieren und Fortsetzen.
+// werden und werden periodisch durch den AnimationController aufgerufen,
+// damit sie ihren Animations-Kram erledigen koennen. Man kann sie ausserdem
+// Suspendieren und Fortsetzen.
 type Animation interface {
 	Job
 	Suspend()
@@ -382,6 +382,8 @@ type Animation interface {
 	Update(t time.Time) bool
 }
 
+// TimedAnimation erlauben ausserdem, die Laufzeit der Animation zu bestimmen,
+// resp. zu ermitteln.
 type TimedAnimation interface {
 	Animation
 	Duration() time.Duration

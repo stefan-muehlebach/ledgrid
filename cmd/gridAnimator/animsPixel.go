@@ -6,7 +6,7 @@ import (
 	"image"
 	"log"
 	"math"
-	"math/rand/v2"
+	rand "math/rand/v2"
 	"os"
 	"time"
 
@@ -18,6 +18,8 @@ import (
 
 func init() {
 	// programList.AddTitle("Pixel Animations")
+	programList.Add("Game of Life", "Pixel", GameOfLife)
+    programList.Add("Mandelbrot", "Pixel", Mandelbrot)
 	programList.Add("Moving pixels", "Pixel", MovingPixels)
 	programList.Add("Pixel im Stau", "Pixel", CrowdedPixels)
 	programList.Add("Wort fuer Wort Anzeige vor gluehenden Pixeln",
@@ -201,9 +203,9 @@ func GlowingWords(ctx context.Context, c *ledgrid.Canvas) {
 
 	pulseDur := 2 * time.Second
 	palFader := ledgrid.NewPaletteFader(pal1)
-	palAnim2 := ledgrid.NewPaletteFadeAnim(palFader, pal2, 6 * time.Second)
-	palAnim3 := ledgrid.NewPaletteFadeAnim(palFader, pal3, 5 * time.Second)
-	palAnim1 := ledgrid.NewPaletteFadeAnim(palFader, pal1, 4 * time.Second)
+	palAnim2 := ledgrid.NewPaletteFadeAnim(palFader, pal2, 6*time.Second)
+	palAnim3 := ledgrid.NewPaletteFadeAnim(palFader, pal3, 5*time.Second)
+	palAnim1 := ledgrid.NewPaletteFadeAnim(palFader, pal1, 4*time.Second)
 
 	for y := range c.Rect.Dy() {
 		for x := range c.Rect.Dx() {
@@ -219,13 +221,13 @@ func GlowingWords(ctx context.Context, c *ledgrid.Canvas) {
 
 			palFader := ledgrid.NewTimeline(36 * time.Second)
 			palFader.RepeatCount = ledgrid.AnimationRepeatForever
-			palFader.Add(8 * time.Second, ledgrid.NewTask(func() {
+			palFader.Add(8*time.Second, ledgrid.NewTask(func() {
 				palAnim2.Start()
 			}))
-			palFader.Add(21 * time.Second, ledgrid.NewTask(func() {
+			palFader.Add(21*time.Second, ledgrid.NewTask(func() {
 				palAnim3.Start()
 			}))
-			palFader.Add(32 * time.Second, ledgrid.NewTask(func() {
+			palFader.Add(32*time.Second, ledgrid.NewTask(func() {
 				palAnim1.Start()
 			}))
 
@@ -291,24 +293,24 @@ func GlowingWords(ctx context.Context, c *ledgrid.Canvas) {
 //----------------------------------------------------------------------------
 
 const (
-	randPalName = "Randomizer"
-	randPalSize = 100
+	randPalName  = "Randomizer"
+	randPalSize  = 100
 	randDarkness = 0.1
 )
 
 func ColorWaves(ctx context.Context, c *ledgrid.Canvas) {
 	aGrpLedColor := ledgrid.NewGroup()
 	dur := randPalSize * time.Second
-    pal := colors.NewLinearPalette(randPalName)
-    var col, oldCol colors.RGBA
-    for i:=0; i<randPalSize; i++ {
-        col = colors.RandColor().Dark(0.5)
-        for i > 0 && col.Dist(oldCol) < 128/2 {
-           col = colors.RandColor().Dark(0.5)
-        }
-        pal.AddColor(col)
-        oldCol = col
-    }
+	pal := colors.NewLinearPalette(randPalName)
+	var col, oldCol colors.RGBA
+	for i := 0; i < randPalSize; i++ {
+		col = colors.RandColor().Dark(0.5)
+		for i > 0 && col.Dist(oldCol) < 128/2 {
+			col = colors.RandColor().Dark(0.5)
+		}
+		pal.AddColor(col)
+		oldCol = col
+	}
 
 	mp := c.Rect.Min.Add(c.Rect.Max).Div(2)
 
@@ -326,8 +328,8 @@ func ColorWaves(ctx context.Context, c *ledgrid.Canvas) {
 			aColorPal.AutoReverse = true
 			aColorPal.RepeatCount = ledgrid.AnimationRepeatForever
 			aColorPal.Curve = ledgrid.AnimationLinear
-            // aColorPal.Pos = (25.0-dist)/25.0/128.0
-			aColorPal.Pos = ((25.0-dist)/25.0 + rand.Float64())/128.0
+			// aColorPal.Pos = (25.0-dist)/25.0/128.0
+			aColorPal.Pos = ((25.0-dist)/25.0 + rand.Float64()) / 128.0
 			aGrpLedColor.Add(aColorPal)
 		}
 	}
@@ -344,6 +346,39 @@ func Fireplace(ctx context.Context, c *ledgrid.Canvas) {
 
 //----------------------------------------------------------------------------
 
+func GameOfLife(ctx context.Context, c *ledgrid.Canvas) {
+	game := ledgrid.NewGameOfLife(image.Point{}, image.Point{width, height})
+	game.Set(14, 15)
+	game.Set(15, 15)
+	game.Set(17, 15)
+	game.Set(18, 15)
+	game.Set(13, 16)
+	game.Set(16, 16)
+	game.Set(14, 17)
+	game.Set(15, 17)
+	game.Set(17, 17)
+	game.Set(18, 17)
+	game.Set(13, 18)
+	game.Set(16, 18)
+	game.Set(14, 19)
+	game.Set(15, 19)
+
+	c.Add(game)
+	game.Start()
+}
+
+func Mandelbrot(ctx context.Context, c *ledgrid.Canvas) {
+	mandel := ledgrid.NewMandelbrot(image.Point{}, image.Point{width, height})
+    mandel.SetDuration(40 * time.Second)
+    mandel.RepeatCount = ledgrid.AnimationRepeatForever;
+    mandel.AutoReverse = true
+	c.Add(mandel)
+	mandel.Start()
+}
+
+
+//----------------------------------------------------------------------------
+
 func PaletteShader(ctx context.Context, c *ledgrid.Canvas) {
 	var xMin, yMax float64
 	var palName string = ledgrid.PaletteNames[0]
@@ -354,7 +389,11 @@ func PaletteShader(ctx context.Context, c *ledgrid.Canvas) {
 	aPal.ValFunc = ledgrid.RandPalette()
 
 	aPalTl := ledgrid.NewTimeline(10 * time.Second)
-	aPalTl.Add(7*time.Second, aPal /*, txtChange */)
+	aPalTl.Add(7*time.Second, aPal)
+    aPalTl.Add(8*time.Second,
+        ledgrid.NewTask(func(){
+            log.Printf("Switching to palette '%s'", fader.Name())
+        }))
 	aPalTl.RepeatCount = ledgrid.AnimationRepeatForever
 
 	aGrp := ledgrid.NewGroup()
@@ -427,7 +466,7 @@ func ColorShader(ctx context.Context, c *ledgrid.Canvas) {
 
 var (
 
-    //----------------------------------------------------------------------------
+	//----------------------------------------------------------------------------
 
 	PlasmaShaderFunc = func(t, x, y float64) float64 {
 		v1 := f1(t, x, y, 5.0)           // old param: 1.2
@@ -453,7 +492,7 @@ var (
 
 	randomList []float64
 
-    //----------------------------------------------------------------------------
+	//----------------------------------------------------------------------------
 
 	ColorShaderList = []ledgrid.ColorShaderFunc{
 		NyanCatShader,
