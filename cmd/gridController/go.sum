@@ -10,6 +10,8 @@ github.com/stefan-muehlebach/ledgrid v1.4.3 h1:pgsphlloxkCTFP94YQf3kETRIphSZhDVL
 github.com/stefan-muehlebach/ledgrid v1.4.3/go.mod h1:8IwTNlfeoElT9Eeta2vQslWc6hmbpJMiAWrqZgk+//s=
 github.com/stefan-muehlebach/ledgrid v1.5.0 h1:U7Ie/danpKgPvIW+nrvMsMIvm99YCvcbKCSHDMSZMCc=
 github.com/stefan-muehlebach/ledgrid v1.5.0/go.mod h1:oGuXGnOVlIuO/BOJw3k0ORijMwd/wnzPpzL3vGnHbAw=
+github.com/stefan-muehlebach/mandel v1.2.0 h1:vgGCnjItSNxstJfx5G20Qbxn+BzbC10QuDg+Oi6L1ak=
+github.com/stefan-muehlebach/mandel v1.2.0/go.mod h1:n+vzzl6hVq6lY6uC6EUkh0OB0jKknIWcqI1NnIjZW3o=
 golang.org/x/image v0.34.0 h1:33gCkyw9hmwbZJeZkct8XyR11yH889EQt/QH4VmXMn8=
 golang.org/x/image v0.34.0/go.mod h1:2RNFBZRB+vnwwFil8GkMdRvrJOFd1AzdZI6vOY+eJVU=
 golang.org/x/image v0.42.0/go.mod h1:rrpelvGFt+kLPAjPM4HeWPgrl0FtafueU//e5N0qk/Q=
