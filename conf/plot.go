@@ -51,7 +51,7 @@ var (
 	LedStartFillColor = colors.DarkGreen.Alpha(0.8)
 	LedEndFillColor   = colors.FireBrick.Alpha(0.8)
 	LedTextFont       = fonts.GoRegular
-	LedTextSize       = 16.0 * scaleFactor
+	LedTextSize       = 14.0 * scaleFactor
 	LedTextColor      = colors.Black
 	LedTextColorInv   = colors.White
 

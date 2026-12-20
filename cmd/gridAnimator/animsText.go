@@ -47,12 +47,12 @@ func MovingText(ctx context.Context, c *ledgrid.Canvas) {
 	t2.SetFont(fonts.GoRegular, 8.0)
 	t2.Angle = -math.Pi
 
-/*
-	t3 := ledgrid.NewText(geom.Point{float64(width)/2.0, float64(height)/2.0},
-		"Stefan", colors.Gold.Alpha(0.0))
-	t3.SetAlign(ledgrid.AlignCenter | ledgrid.AlignMiddle)
-	t3.SetFont(fonts.LucidaCalligraphy, 9.0)
-*/
+	/*
+		t3 := ledgrid.NewText(geom.Point{float64(width)/2.0, float64(height)/2.0},
+			"Stefan", colors.Gold.Alpha(0.0))
+		t3.SetAlign(ledgrid.AlignCenter | ledgrid.AlignMiddle)
+		t3.SetFont(fonts.LucidaCalligraphy, 9.0)
+	*/
 
 	c.Add(t1, t2)
 
@@ -64,10 +64,10 @@ func MovingText(ctx context.Context, c *ledgrid.Canvas) {
 	aAngle2.Curve = ledgrid.AnimationLinear
 	aAngle2.Cont = false
 
-/*
-	aFadeIn := ledgrid.NewFadeAnim(t3, ledgrid.FadeIn, 1*time.Second)
-	aFadeOut := ledgrid.NewFadeAnim(t3, ledgrid.FadeOut, 3*time.Second)
-*/
+	/*
+		aFadeIn := ledgrid.NewFadeAnim(t3, ledgrid.FadeIn, 1*time.Second)
+		aFadeOut := ledgrid.NewFadeAnim(t3, ledgrid.FadeOut, 3*time.Second)
+	*/
 
 	wordList := []string{"Liebe", "Studis", "alles", "Gute", "für", "eure", "Zukunft"}
 	wordIdx := 0
@@ -166,7 +166,7 @@ func GlowingCountdown(ctx context.Context, c *ledgrid.Canvas) {
 	finalDurB := 6 * time.Second
 	finalDur := finalDurA + finalDurB
 
-    mp := c.Rect.Min.Add(c.Rect.Max).Div(2)
+	mp := c.Rect.Min.Add(c.Rect.Max).Div(2)
 	for y := range c.Rect.Dy() {
 		for x := range c.Rect.Dx() {
 			pt := image.Point{x, y}
@@ -181,7 +181,7 @@ func GlowingCountdown(ctx context.Context, c *ledgrid.Canvas) {
 			aPal.AutoReverse = true
 			aPal.RepeatCount = ledgrid.AnimationRepeatForever
 			aPal.Curve = ledgrid.AnimationLinear
-			aPal.Pos = ((25.0-dist)/25.0 + rand.Float64())/4.0
+			aPal.Pos = ((25.0-dist)/25.0 + rand.Float64()) / 4.0
 			aGrpLedColor.Add(aPal)
 
 			aFade := ledgrid.NewFadeAnim(pix, ledgrid.FadeOut, fadeOutDur)

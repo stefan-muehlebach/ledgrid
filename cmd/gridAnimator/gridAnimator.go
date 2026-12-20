@@ -37,7 +37,7 @@ var (
 	canvas        *ledgrid.Canvas
 	hostName      string
 	wordFile      string
-	countdown	  time.Duration
+	countdown     time.Duration
 )
 
 //----------------------------------------------------------------------------
@@ -176,9 +176,9 @@ func main() {
 			progList += fmt.Sprintf("\n%02d - %s", i+1, prog.Name())
 		}
 	}
-	flag.Var(&clientType, "type", "Type of client; 'net' (default), 'file' or " +
+	flag.Var(&clientType, "type", "Type of client; 'net' (default), 'file' or "+
 		"'direct'")
-	flag.StringVar(&customConfName, "custom", "", "Use a non standard module " +
+	flag.StringVar(&customConfName, "custom", "", "Use a non standard module "+
 		"configuration (Type: 'file' or 'direct')")
 	flag.IntVar(&width, "width", defWidth, "Width (Type: 'file' or 'direct')")
 	flag.IntVar(&height, "height", defHeight, "Height (Type: 'file' or 'direct')")
@@ -187,10 +187,10 @@ func main() {
 	flag.UintVar(&rpcPort, "rpc", ledgrid.DefRPCPort, "RPC Port (Type: 'net')")
 	flag.StringVar(&outFile, "out", "", "Send all data to this file (Type: 'file')")
 	flag.IntVar(&baud, "baud", defBaud, "SPI baudrate in Hz (Type: 'direct')")
-	flag.IntVar(&progNum, "prog", 0, "Play one single program" + progList)
+	flag.IntVar(&progNum, "prog", 0, "Play one single program"+progList)
 	flag.DurationVar(&timeout, "timeout", 0, "Timeout in non interactive mode")
-	flag.DurationVar(&countdown, "countdown", 30 * time.Second, "Duration used for Countdown")
-	flag.StringVar(&wordFile, "words", defWordFile, "File with space " +
+	flag.DurationVar(&countdown, "countdown", 30*time.Second, "Duration used for Countdown")
+	flag.StringVar(&wordFile, "words", defWordFile, "File with space "+
 		"separated words")
 	flag.Parse()
 
@@ -261,10 +261,18 @@ func main() {
 		if input >= 1 && input <= len(programList) {
 			progId = input - 1
 			if prevProgId != -1 {
-				fmt.Printf("Program statistics:\n")
-				fmt.Printf("  animation: %v\n", ledgrid.AnimCtrl.Stopwatch())
-				fmt.Printf("  painting : %v\n", canvas.Stopwatch())
-				fmt.Printf("  sending  : %v\n", ledGrid.Client.Stopwatch())
+				fmt.Printf("Timing statistics:\n")
+				for _, watch := range []*ledgrid.Stopwatch{
+					ledgrid.AnimCtrl.Stopwatch(),
+					canvas.Stopwatch(),
+					ledGrid.Client.Stopwatch(),
+				} {
+					name := watch.Name
+					aver := watch.Avg(0)
+					mini := watch.Min(0)
+					maxi := watch.Max(0)
+					log.Printf("- %-10s: %v  (%v .. %v)", name, aver, mini, maxi)
+				}
 				programList[prevProgId].Stop()
 			}
 			ledGrid.Reset()
@@ -289,15 +297,15 @@ func main() {
 	ledGrid.Close()
 
 	fmt.Printf("Timing statistics:\n")
-    for _, watch := range []*ledgrid.Stopwatch{
-        ledgrid.AnimCtrl.Stopwatch(),
-        canvas.Stopwatch(),
-        ledGrid.Client.Stopwatch(),
-    } {
-        name := watch.Name
-        aver := watch.Avg(0)
-        mini := watch.Min(0)
-        maxi := watch.Max(0)
-        log.Printf("- %-10s: %v  (%v .. %v)", name, aver, mini, maxi)
-    }
+	for _, watch := range []*ledgrid.Stopwatch{
+		ledgrid.AnimCtrl.Stopwatch(),
+		canvas.Stopwatch(),
+		ledGrid.Client.Stopwatch(),
+	} {
+		name := watch.Name
+		aver := watch.Avg(0)
+		mini := watch.Min(0)
+		maxi := watch.Max(0)
+		log.Printf("- %-10s: %v  (%v .. %v)", name, aver, mini, maxi)
+	}
 }

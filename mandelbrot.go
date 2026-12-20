@@ -45,8 +45,8 @@ func NewMandelbrot(pos, size image.Point) *Mandelbrot {
     if !ok {
         log.Fatalf("No palette found")
     }
-	m.field.AddPalette(m.pal)
-    m.field.SetPalLen(-1)
+	m.field.SetPalette(m.pal)
+    m.field.SetPaletteLen(-1)
 	return m
 }
 
@@ -55,7 +55,7 @@ func (m *Mandelbrot) Init() {
 func (m *Mandelbrot) Tick(t float64) {
     view := m.path.GetView(t)
     m.field.CalcMandelbrot(view)
-    m.field.AdjPalette()
+    // m.field.AdjPalette()
 }
 
 func (m *Mandelbrot) Draw(c *Canvas) {

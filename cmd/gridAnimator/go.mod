@@ -1,6 +1,6 @@
 module ledgrid/gridAnimator
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/stefan-muehlebach/gg v1.5.1

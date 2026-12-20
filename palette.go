@@ -41,10 +41,10 @@ var (
 //go:embed data/*.json
 var dataFS embed.FS
 
-//var (
-//	randName = "Randomizer"
-//	randSize = 75
-//)
+var (
+	randName = "Randomizer"
+	randSize = 75
+)
 
 // Mit der Initialisierung des ledgrid-Packages werden u.a. auch alle Paletten
 // aus dem embedded Verzeichnis 'data' eingelesen. Aktuell ist dies bloss die
@@ -98,6 +98,10 @@ func (p *UniformPalette) Name() string {
 	return p.name
 }
 
+// Mit den  Methoden [ColorModel], [Bounds], [At] und [Set] wird das
+// [draw.Image]-Interface implementiert - so kann diese Farbe als Quelle
+// fuer Standard-Methoden aus dem image und image.draw Package verwendet
+// werden.
 func (p *UniformPalette) ColorModel() color.Model {
 	return colors.RGBAModel
 }

@@ -19,7 +19,7 @@ import (
 func init() {
 	// programList.AddTitle("Pixel Animations")
 	programList.Add("Game of Life", "Pixel", GameOfLife)
-    programList.Add("Mandelbrot", "Pixel", Mandelbrot)
+	programList.Add("Mandelbrot", "Pixel", Mandelbrot)
 	programList.Add("Moving pixels", "Pixel", MovingPixels)
 	programList.Add("Pixel im Stau", "Pixel", CrowdedPixels)
 	programList.Add("Wort fuer Wort Anzeige vor gluehenden Pixeln",
@@ -369,13 +369,12 @@ func GameOfLife(ctx context.Context, c *ledgrid.Canvas) {
 
 func Mandelbrot(ctx context.Context, c *ledgrid.Canvas) {
 	mandel := ledgrid.NewMandelbrot(image.Point{}, image.Point{width, height})
-    mandel.SetDuration(40 * time.Second)
-    mandel.RepeatCount = ledgrid.AnimationRepeatForever;
-    mandel.AutoReverse = true
+	mandel.SetDuration(40 * time.Second)
+	mandel.RepeatCount = ledgrid.AnimationRepeatForever
+	mandel.AutoReverse = true
 	c.Add(mandel)
 	mandel.Start()
 }
-
 
 //----------------------------------------------------------------------------
 
@@ -390,10 +389,10 @@ func PaletteShader(ctx context.Context, c *ledgrid.Canvas) {
 
 	aPalTl := ledgrid.NewTimeline(10 * time.Second)
 	aPalTl.Add(7*time.Second, aPal)
-    aPalTl.Add(8*time.Second,
-        ledgrid.NewTask(func(){
-            log.Printf("Switching to palette '%s'", fader.Name())
-        }))
+	aPalTl.Add(8*time.Second,
+		ledgrid.NewTask(func() {
+			log.Printf("Switching to palette '%s'", fader.Name())
+		}))
 	aPalTl.RepeatCount = ledgrid.AnimationRepeatForever
 
 	aGrp := ledgrid.NewGroup()

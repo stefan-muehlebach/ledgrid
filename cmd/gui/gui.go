@@ -116,26 +116,18 @@ func Quit() {
 // ----------------------------------------------------------------------------
 func main() {
 	var host string
-	var dataPort, rpcPort uint
-	var useTCP bool
-	var network string
+	var tcpPort, rpcPort uint
 	var gR, gG, gB float64
 	var modConf conf.ModuleConfig
 
 	flag.IntVar(&width, "width", defWidth, "Width (for 'out' option only)")
 	flag.IntVar(&height, "height", defHeight, "Height (for 'out' option only)")
 	flag.StringVar(&host, "host", defHost, "Controller hostname")
-	flag.BoolVar(&useTCP, "tcp", false, "Use TCP for data")
-	flag.UintVar(&dataPort, "data", ledgrid.DefDataPort, "Data Port")
+	flag.UintVar(&tcpPort, "tcp", ledgrid.DefTCPPort, "TCP Port")
 	flag.UintVar(&rpcPort, "rpc", ledgrid.DefRPCPort, "RPC Port")
 	flag.Parse()
 
-	if useTCP {
-		network = "tcp"
-	} else {
-		network = "udp"
-	}
-	gridClient = ledgrid.NewNetGridClient(host, network, dataPort, rpcPort)
+	gridClient = ledgrid.NewNetGridClient(host, tcpPort, rpcPort)
 	modConf = gridClient.ModuleConfig()
 	ledGrid = ledgrid.NewLedGrid(gridClient, modConf)
 	gR, gG, gB = gridClient.Gamma()
